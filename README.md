@@ -10,7 +10,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT License" /></a>
   </p>
   <p align="center">
-    <a href="https://awesomemygo.dev/apps/rclonedrive">
+    <a href="https://awesomemygo.dev/apps/apigo">
       <img src="https://awesomemygo.dev/badge.svg" alt="Listed on Awesome MyGo">
     </a>
   </p>
