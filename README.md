@@ -9,6 +9,11 @@
     <a href="https://github.com/younland/apigo/releases/latest"><img src="https://img.shields.io/badge/Platform-Windows_%7C_macOS_%7C_Linux-4B5563?style=for-the-badge" alt="Windows | macOS | Linux" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT License" /></a>
   </p>
+  <p align="center">
+    <a href="https://awesomemygo.dev/apps/rclonedrive">
+      <img src="https://awesomemygo.dev/badge.svg" alt="Listed on Awesome MyGo">
+    </a>
+  </p>
   <p>
     <a href="#features">核心功能</a> ·
     <a href="#shots">界面截图</a> ·
