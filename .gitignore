@@ -5,4 +5,4 @@
 /apigo
 /apigo.exe
 mygo_windows_*.syso
-.tmp
+/.tmp/*
