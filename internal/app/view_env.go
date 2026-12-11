@@ -144,16 +144,11 @@ func (a *app) envEditor(c *ui.Context, p design.Palette) {
 	}
 
 	ui.Column(c).Grow(1).Height(480).Gap(design.RowGap).Children(func() {
-		if input := ui.TextInput(c, &a.envName).Width(220).Label("环境名称"); input.Changed() {
-			// 清空时保留空串，非空才能保存，并且同步到 store，
-			// 如果点击保存让左侧列表跟随改名。
-			if !a.envNameEmpty() {
-				a.envName = a.store.NameEnvironment(a.envID, a.envName)
-			}
-		}
+		ui.TextInput(c, &a.envName).Width(220).Label("环境名称")
 		if a.envNameEmpty() {
 			ui.Text(c, "名称不能为空").FontSize(design.FontSizeTiny).TextColor(p.Danger)
 		}
+
 		ui.Text(c, "变量可在 URL、参数、请求头与请求体里以 {{name}} 使用").
 			FontSize(design.FontSizeTiny).TextColor(p.TextMuted).Wrap()
 		a.prefixURLField(c, p)

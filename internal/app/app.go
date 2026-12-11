@@ -1079,9 +1079,13 @@ func (a *app) saveEnvEdits(c *ui.Context) {
 		c.Toast("名称不能为空")
 		return
 	}
-	if env := a.store.Environment(a.envID); env != nil {
+	// The name reaches the environment, and its file, only here: typing in
+	// the field leaves the list alone. NameEnvironment also settles a name
+	// another environment already holds, as "测试 2".
+	env := a.store.Environment(a.envID)
+	if env != nil {
+		a.envName = a.store.NameEnvironment(a.envID, a.envName)
 		env.Vars = withBaseURL(a.envBaseURL, rowsToSaved(a.envVars.Rows))
-		env.Name = strings.TrimSpace(a.envName)
 	}
 	if err := a.store.SaveEnvironments(); err != nil {
 		c.Toast("保存环境失败：" + err.Error())
