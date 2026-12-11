@@ -1081,7 +1081,7 @@ func (a *app) saveEnvEdits(c *ui.Context) {
 	}
 	if env := a.store.Environment(a.envID); env != nil {
 		env.Vars = withBaseURL(a.envBaseURL, rowsToSaved(a.envVars.Rows))
-		env.Name = a.envName
+		env.Name = strings.TrimSpace(a.envName)
 	}
 	if err := a.store.SaveEnvironments(); err != nil {
 		c.Toast("保存环境失败：" + err.Error())
