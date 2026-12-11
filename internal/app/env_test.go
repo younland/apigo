@@ -263,3 +263,57 @@ func TestEnvSelectionFollowsTheClick(t *testing.T) {
 		t.Error("the environment chosen shows no accent, want its tick")
 	}
 }
+
+// TestEnvironmentNameMustNotBeEmpty checks the name of an environment can be
+// cleared to nothing, that the manager says so, and that saving waits for a
+// name.
+func TestEnvironmentNameMustNotBeEmpty(t *testing.T) {
+	a := envApp(t)
+	tt := ui.NewTester(a.view, 1280, 640)
+	tt.Frame()
+
+	original := a.store.Environment(a.envID).Name
+	if err := tt.Click("环境名称"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Key(ui.Cmd, ui.KeyA)
+	tt.Key(0, ui.KeyBackspace)
+	tt.Frame()
+
+	if got := a.envName; got != "" {
+		t.Errorf("name %q after clearing, want it empty", got)
+	}
+	if !tt.HasText("名称不能为空") {
+		t.Error("the manager does not warn about an empty name")
+	}
+
+	// The save button is disabled: clicking it keeps the manager open and the
+	// store untouched.
+	if err := tt.Click("保存环境"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if !a.envOpen {
+		t.Error("the manager closed on an empty name")
+	}
+	if got := a.store.Environment(a.envID).Name; got != original {
+		t.Errorf("stored name %q after an empty save, want %q", got, original)
+	}
+
+	// A name typed back in lets the save go through.
+	if err := tt.Click("环境名称"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Key(ui.Cmd, ui.KeyA)
+	tt.Type("测试环境")
+	tt.Frame()
+	if err := tt.Click("保存环境"); err != nil {
+		t.Fatal(err)
+	}
+	if a.envOpen {
+		t.Error("the manager stayed open after a named save")
+	}
+	if got := a.store.Environment(a.envID).Name; got != "测试环境" {
+		t.Errorf("stored name %q after the save, want 测试环境", got)
+	}
+}
