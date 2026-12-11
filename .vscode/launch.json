@@ -1,5 +1,5 @@
 {
-    // 使用 IntelliSense 了解相关属性。 
+    // 使用 IntelliSense 了解相关属性。
     // 悬停以查看现有属性的描述。
     // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
@@ -8,9 +8,10 @@
             "name": "Debug Main (MyGo GUI)",
             "type": "go",
             "request": "launch",
-            "mode": "debug",
-            "program": "${workspaceFolder}",
-            "cwd": "${workspaceFolder}"
+            "mode": "exec",
+            "program": "${workspaceFolder}/.tmp/apigo-debug",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "build:debug"
         },
         {
             "name": "Debug Current Test",
@@ -18,7 +19,8 @@
             "request": "launch",
             "mode": "test",
             "program": "${fileDirname}",
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}",
+            "output": "${workspaceFolder}/.tmp/__debug_bin_test"
         },
         {
             "name": "Debug Test Package",
@@ -27,6 +29,7 @@
             "mode": "test",
             "program": "${fileDirname}",
             "cwd": "${workspaceFolder}",
+            "output": "${workspaceFolder}/.tmp/__debug_bin_pkg",
             "args": [
                 "-test.v",
                 "-test.run",
