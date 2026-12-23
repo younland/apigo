@@ -1,0 +1,46 @@
+{
+    // 每次 F5 前都重建可调试版本到 .tmp/：dlv 以 exec 模式启动它，调试结束不会删除
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build:debug",
+            "type": "process",
+            "command": "go",
+            "args": [
+                "build",
+                "-gcflags",
+                "all=-N -l",
+                "-o",
+                ".tmp/apigo-debug",
+                "."
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$go"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            // macOS 从 Dock 启动的 VS Code 不继承 shell PATH，改用登录 shell 执行以读到 brew/go 的 PATH
+            "osx": {
+                "command": "/bin/zsh",
+                "args": [
+                    "-lc",
+                    "go build -gcflags 'all=-N -l' -o .tmp/apigo-debug ."
+                ]
+            },
+            // Linux 从桌面启动器打开 VS Code 时也可能缺少自定义 PATH，按需改用 /bin/bash -lc 或 /bin/zsh -lc
+            "linux": {
+                "command": "/bin/bash",
+                "args": [
+                    "-lc",
+                    "go build -gcflags 'all=-N -l' -o .tmp/apigo-debug ."
+                ]
+            }
+        }
+    ]
+}

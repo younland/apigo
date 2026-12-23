@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"strings"
 
 	"apigo/internal/design"
 	"apigo/internal/icons"
@@ -42,7 +43,7 @@ func (a *app) envModal(c *ui.Context, p design.Palette) {
 					a.discardEnvEdits()
 					a.envOpen = false
 				}
-				if saveButton(c, p).Clicked() {
+				if saveButton(c, p, a.envNameEmpty()).Clicked() {
 					a.saveEnvEdits(c)
 				}
 			})
@@ -51,11 +52,15 @@ func (a *app) envModal(c *ui.Context, p design.Palette) {
 }
 
 // saveButton is the button that keeps what a dialog changed: the accent of the
-// app, as a primary action reads.
-func saveButton(c *ui.Context, p design.Palette) ui.Element {
+// app, as a primary action reads. An empty environment name leaves it disabled.
+func saveButton(c *ui.Context, p design.Palette, disabled bool) ui.Element {
+	cursor := ui.CursorPointer
+	if disabled {
+		cursor = ui.CursorNotAllowed
+	}
 	btn := ui.ButtonBase(c).Height(32).Padding(0, 14).Radius(design.Radius).
-		Label("保存环境").Background(p.Accent).Cursor(ui.CursorPointer)
-	if btn.Hovered() {
+		Label("保存环境").Background(p.Accent).Cursor(cursor).Disabled(disabled)
+	if btn.Hovered() && !disabled {
 		btn.Background(p.AccentHover)
 	}
 	btn.Children(func() {
@@ -123,6 +128,11 @@ func (a *app) envRow(c *ui.Context, p design.Palette, env environment) {
 	}
 }
 
+// envNameEmpty reports whether the environment name holds nothing or only spaces.
+func (a *app) envNameEmpty() bool {
+	return strings.TrimSpace(a.envName) == ""
+}
+
 // envEditor edits the selected environment: its name, and its variables one to
 // a line.
 func (a *app) envEditor(c *ui.Context, p design.Palette) {
@@ -132,11 +142,13 @@ func (a *app) envEditor(c *ui.Context, p design.Palette) {
 			TextColor(p.TextMuted)
 		return
 	}
+
 	ui.Column(c).Grow(1).Height(480).Gap(design.RowGap).Children(func() {
-		if ui.TextInput(c, &a.envName).Width(220).Label("环境名称").Changed() {
-			// The file follows the name when the manager is saved.
-			a.envName = a.store.NameEnvironment(a.envID, a.envName)
+		ui.TextInput(c, &a.envName).Width(220).Label("环境名称")
+		if a.envNameEmpty() {
+			ui.Text(c, "名称不能为空").FontSize(design.FontSizeTiny).TextColor(p.Danger)
 		}
+
 		ui.Text(c, "变量可在 URL、参数、请求头与请求体里以 {{name}} 使用").
 			FontSize(design.FontSizeTiny).TextColor(p.TextMuted).Wrap()
 		a.prefixURLField(c, p)

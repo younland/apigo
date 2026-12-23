@@ -1074,7 +1074,17 @@ func (a *app) editEnvironment(id string) {
 // the environment being edited, its prefix URL, its name, and which one is
 // active, all of it written in one go. It is the save button's work.
 func (a *app) saveEnvEdits(c *ui.Context) {
-	if env := a.store.Environment(a.envID); env != nil {
+	// 保存按钮在空名下是禁用的，这里兜底其他入口。
+	if a.envNameEmpty() {
+		c.Toast("名称不能为空")
+		return
+	}
+	// The name reaches the environment, and its file, only here: typing in
+	// the field leaves the list alone. NameEnvironment also settles a name
+	// another environment already holds, as "测试 2".
+	env := a.store.Environment(a.envID)
+	if env != nil {
+		a.envName = a.store.NameEnvironment(a.envID, a.envName)
 		env.Vars = withBaseURL(a.envBaseURL, rowsToSaved(a.envVars.Rows))
 	}
 	if err := a.store.SaveEnvironments(); err != nil {
